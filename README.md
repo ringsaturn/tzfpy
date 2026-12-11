@@ -137,8 +137,10 @@ For data visualization, you can get timezone polygon GeoJSON data from tzfpy.
 `get_tz_polygon_geojson` returns the timezone's boundary polygons;
 `get_tz_index_geojson` returns the bounding boxes of its pre-index tiles: the
 area where `get_tz` answers from the fast path. Both return a serialized
-GeoJSON `FeatureCollection`, and both raise `ValueError` for a name the
-dataset does not carry:
+GeoJSON `FeatureCollection` on success. The polygon export raises
+`ValueError` for an unknown timezone. The index export also raises
+`ValueError` for known timezones with no pre-index tiles, so a valid
+timezone polygon does not guarantee an index overlay.
 
 ```python
 from tzfpy import get_tz, get_tz_index_geojson, get_tz_polygon_geojson
@@ -148,13 +150,17 @@ lat = 40.7128
 tz = get_tz(lng, lat)
 print(f"Timezone for ({lng}, {lat}): {tz}")
 
+polygon = get_tz_polygon_geojson(tz)
 with open("tz_nyc_polygon.geojson", "w") as f:
-    geojson_data = get_tz_polygon_geojson(tz)
-    f.write(geojson_data)
+    f.write(polygon)
 
-with open("tz_nyc_index.geojson", "w") as f:
-    geojson_data = get_tz_index_geojson(tz)
-    f.write(geojson_data)
+try:
+    index = get_tz_index_geojson(tz)
+except ValueError:
+    print(f"No pre-index tiles for {tz}.")
+else:
+    with open("tz_nyc_index.geojson", "w") as f:
+        f.write(index)
 ```
 
 Each call re-serializes the geometry, so the cost is proportional to the
