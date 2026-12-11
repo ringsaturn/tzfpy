@@ -3,10 +3,34 @@
 Release notes for `1.3.3` and earlier live in
 [GitHub Releases](https://github.com/ringsaturn/tzfpy/releases).
 
-## Unreleased
+## 2.2.0
 
-Rust core upgraded from tzf-rs 2.1.4 to 2.3.0. Same dataset (`2026f`);
-results are identical.
+Rust core upgraded from tzf-rs 2.1.4 to 2.3.1, and the data to tzf-dist
+`0.0.2026-f-fix1`: the same upstream release (`2026f`) built with a corrected
+pipeline.
+
+### Data
+
+- `data_version()` still returns `"2026f"`.
+- tzf-dist `0.0.2026-f` left 63 regions of the lite data inside no polygon
+  (308,604 m² in total; the largest is 149,547 m² at 7.5°W 69.35°S), and 49
+  regions of the full data (276,281 m²). There `get_tz` returned `""` and
+  `get_tzs` an empty list. The new build has no such region.
+- Borders that three or more polygons follow, such as the border of
+  `Asia/Urumqi`, are simplified and stored once. `lite.tzb` goes from
+  4,103,666 to 3,539,705 bytes, and the lite wheel from 3.0 MB to about
+  2.6 MB (macOS arm64).
+- On 2,000,000 points drawn uniformly on the sphere, lookups return the same
+  zone with both builds, for the lite and the full data (measured with the Go
+  library on the same files).
+
+### GeoJSON export
+
+- `get_tz_polygon_geojson` returns the coordinates the lookups test against:
+  the stored 1e-5° grid values, no longer narrowed through `f32` (tzf-rs
+  2.3.1). Almost every exported vertex changes, by up to ~0.56 m on the lite
+  data, and the output is shorter: for `Asia/Tokyo` it goes from 111,751 to
+  59,684 bytes. `get_tz_index_geojson` is unchanged.
 
 ### New API
 

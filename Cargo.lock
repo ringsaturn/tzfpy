@@ -211,49 +211,49 @@ checksum = "adb6935a6f5c20170eeceb1a3835a49e12e19d792f6dd344ccc76a985ca5a6ca"
 
 [[package]]
 name = "tzf-dist"
-version = "0.0.2026-f"
+version = "0.0.2026-f-fix1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3633c44cb5e44c1224f82d306c9eb179880996a070cdfe1ecb1b4db6f9fa39c2"
+checksum = "6b92f19933440988bf380b11c2bf097c11d26e8dd4ffc145a2f4b2600f193859"
 
 [[package]]
 name = "tzf-dist"
-version = "0.0.2026-f"
-source = "git+https://github.com/ringsaturn/tzf-dist?rev=v0.0.2026-f#eab6431f8a7c74e595a8ac7244b35d6e61eae0f5"
+version = "0.0.2026-f-fix1"
+source = "git+https://github.com/ringsaturn/tzf-dist?rev=v0.0.2026-f-fix1#df44b6e68e33be069f73fd1417b919273659afe7"
 
 [[package]]
 name = "tzf-rs"
-version = "2.3.0"
+version = "2.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4fdf8262c938adb6613ceb1871ce43857cabd26d74d4c38313c20f9223459eda"
+checksum = "f20ad5b1f4e2eb44bdae960464f345b5890d3b0963bd3cfca0250de7eac9e3f2"
 dependencies = [
  "geometry-rs",
  "rustc-hash",
  "serde",
  "serde_json",
- "tzf-dist 0.0.2026-f (registry+https://github.com/rust-lang/crates.io-index)",
+ "tzf-dist 0.0.2026-f-fix1 (registry+https://github.com/rust-lang/crates.io-index)",
 ]
 
 [[package]]
 name = "tzf-rs"
-version = "2.3.0"
-source = "git+https://github.com/ringsaturn/tzf-rs?tag=v2.3.0#edc806706b30b70f34b1b84cac0578fa8bacac97"
+version = "2.3.1"
+source = "git+https://github.com/ringsaturn/tzf-rs?tag=v2.3.1#26a2baf03798eff8100182cd508d82a2d6b3fd56"
 dependencies = [
  "geometry-rs",
  "rustc-hash",
  "serde",
  "serde_json",
- "tzf-dist 0.0.2026-f (git+https://github.com/ringsaturn/tzf-dist?rev=v0.0.2026-f)",
+ "tzf-dist 0.0.2026-f-fix1 (git+https://github.com/ringsaturn/tzf-dist?rev=v0.0.2026-f-fix1)",
 ]
 
 [[package]]
 name = "tzfpy"
-version = "2.2.0-beta.2"
+version = "2.2.0"
 dependencies = [
  "lazy_static",
  "pyo3",
- "tzf-dist 0.0.2026-f (git+https://github.com/ringsaturn/tzf-dist?rev=v0.0.2026-f)",
- "tzf-rs 2.3.0 (registry+https://github.com/rust-lang/crates.io-index)",
- "tzf-rs 2.3.0 (git+https://github.com/ringsaturn/tzf-rs?tag=v2.3.0)",
+ "tzf-dist 0.0.2026-f-fix1 (git+https://github.com/ringsaturn/tzf-dist?rev=v0.0.2026-f-fix1)",
+ "tzf-rs 2.3.1 (registry+https://github.com/rust-lang/crates.io-index)",
+ "tzf-rs 2.3.1 (git+https://github.com/ringsaturn/tzf-rs?tag=v2.3.1)",
 ]
 
 [[package]]
