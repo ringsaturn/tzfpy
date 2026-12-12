@@ -55,8 +55,9 @@ Measured differences:
    removed `FinderOptions`, and the YStripes index is always enabled. Setting
    the variable has no effect and raises no error.
 3. `get_tz_polygon_geojson()` and `get_tz_index_geojson()` raise `ValueError`
-   for a name the dataset does not carry. In 1.x the same input panicked,
-   surfacing as `pyo3_runtime.PanicException`.
+   for a name the dataset does not carry, and `get_tz_index_geojson()` also
+   raises it for a timezone with no pre-index tiles. In 1.x the same input
+   panicked, surfacing as `pyo3_runtime.PanicException`.
 4. Exported GeoJSON no longer repeats the duplicated junction vertices that the
    protobuf expansion carried. Query results are identical; byte-for-byte
    comparisons of exported GeoJSON against 1.x output are not.
@@ -138,7 +139,9 @@ For data visualization, you can get timezone polygon GeoJSON data from tzfpy.
 `get_tz_index_geojson` returns the bounding boxes of its pre-index tiles: the
 area where `get_tz` answers from the fast path. Both return a serialized
 GeoJSON `FeatureCollection`, and both raise `ValueError` for a name the
-dataset does not carry:
+dataset does not carry. `get_tz_index_geojson` also raises `ValueError` for a
+known timezone that has no pre-index tiles (for example `Africa/Banjul`), so
+handle that case when exporting arbitrary timezones:
 
 ```python
 from tzfpy import get_tz, get_tz_index_geojson, get_tz_polygon_geojson
@@ -149,12 +152,15 @@ tz = get_tz(lng, lat)
 print(f"Timezone for ({lng}, {lat}): {tz}")
 
 with open("tz_nyc_polygon.geojson", "w") as f:
-    geojson_data = get_tz_polygon_geojson(tz)
-    f.write(geojson_data)
+    f.write(get_tz_polygon_geojson(tz))
 
-with open("tz_nyc_index.geojson", "w") as f:
-    geojson_data = get_tz_index_geojson(tz)
-    f.write(geojson_data)
+try:
+    index_geojson = get_tz_index_geojson(tz)
+except ValueError:
+    print(f"No pre-index tiles for {tz}")
+else:
+    with open("tz_nyc_index.geojson", "w") as f:
+        f.write(index_geojson)
 ```
 
 Each call re-serializes the geometry, so the cost is proportional to the

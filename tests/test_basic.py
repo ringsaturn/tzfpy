@@ -50,6 +50,14 @@ def test_unknown_timezone_geojson_raises():
         get_tz_index_geojson("Not/A/Timezone")
 
 
+def test_known_timezone_without_preindex_tiles():
+    # Africa/Banjul has boundary polygons but no pre-index tiles in the lite
+    # dataset, so only the index export raises.
+    assert get_tz_polygon_geojson("Africa/Banjul")
+    with raises(ValueError, match="no preindex tiles"):
+        get_tz_index_geojson("Africa/Banjul")
+
+
 def _grid():
     lngs, lats = [], []
     for i in range(-180, 181, 7):
